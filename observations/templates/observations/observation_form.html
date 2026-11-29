@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Observation Form | AstroJournal{% endblock %}
@@ -34,34 +35,38 @@
                 <p>
                     {{ field.label_tag }}
                     {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="form-help-text">{{ field.help_text }}</small>
+                    {% endif %}
+
                     {{ field.errors }}
                 </p>
             {% endif %}
         {% endfor %}
 
+        {% if form.instance.pk and form.instance.images.all %}
+            <p>Existing photos — select any to remove</p>
 
-{% if form.instance.pk and form.instance.images.all %}
-    <p>Existing photos — select any to remove</p>
+            <div class="observation-gallery">
+                {% for photo in form.instance.images.all %}
+                    <div>
+                        <a href="{{ photo.image.url }}" target="_blank">
+                            <img src="{{ photo.image.url }}"
+                                 alt="Existing observation photo"
+                                 class="observation-photo">
+                        </a>
 
-    <div class="observation-gallery">
-        {% for photo in form.instance.images.all %}
-            <div>
-                <a href="{{ photo.image.url }}" target="_blank">
-                    <img src="{{ photo.image.url }}"
-                         alt="Existing observation photo"
-                         class="observation-photo">
-                </a>
-
-                <label>
-                    <input type="checkbox"
-                           name="delete_images"
-                           value="{{ photo.pk }}">
-                    Remove
-                </label>
+                        <label>
+                            <input type="checkbox"
+                                   name="delete_images"
+                                   value="{{ photo.pk }}">
+                            Remove
+                        </label>
+                    </div>
+                {% endfor %}
             </div>
-        {% endfor %}
-    </div>
-{% endif %}
+        {% endif %}
 
         <div class="photo-upload-section">
             <p>

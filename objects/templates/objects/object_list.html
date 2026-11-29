@@ -72,7 +72,7 @@
                     {{ obj.get_object_type_display }}
                 </span>
 
-                <h2>{{ obj.name|lower_cap_case|truncatechars:30 }}</h2>
+                <h2>{{ obj.name|truncatechars:30 }}</h2>
 
                 <p>
                     {{ obj.description|lower_cap_case|truncatechars:30|default:"No description added yet." }}

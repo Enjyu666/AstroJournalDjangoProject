@@ -1,5 +1,8 @@
+
 {% extends 'base.html' %}
 {% load static %}
+
+{% block title %}Observation Planner | AstroJournal{% endblock %}
 
 {% block content %}
 <div class="calendar-container">
@@ -68,22 +71,35 @@
                             <h3>{{ day }} {{ month_name }} {{ current_year }}</h3>
                             <h4>Planned targets</h4>
 
-                            {% for target in targets %}
-                                {% if target.scheduled_date.day == day %}
-                                    <div class="planned-target">
-                                        <p>{{ target.celestial_object.name }}</p>
+                            {% with has_targets=False %}
+                                {% for target in targets %}
+                                    {% if target.scheduled_date.day == day %}
 
-                                        <a href="{% url 'planner:edit_target' target.pk %}"
-                                           class="button button-secondary">
-                                            Edit
-                                        </a>
-                                        <a href="{% url 'planner:delete_target' target.pk %}"
-                                           class="button button-secondary">
-                                            Delete
-                                        </a>
-                                    </div>
-                                {% endif %}
-                            {% endfor %}
+                                        <div class="planned-target">
+                                            <div class="planned-target-info">
+                                                <strong>{{ target.celestial_object.name }}</strong>
+
+                                                <p>
+                                                    {{ target.notes|default:"No notes added."|linebreaksbr }}
+                                                </p>
+                                            </div>
+
+                                            <div class="planned-target-actions">
+                                                <a href="{% url 'planner:edit_target' target.pk %}"
+                                                   class="button button-secondary">
+                                                    Edit
+                                                </a>
+
+                                                <a href="{% url 'planner:delete_target' target.pk %}"
+                                                   class="button button-danger-outline">
+                                                    Delete
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                    {% endif %}
+                                {% endfor %}
+                            {% endwith %}
 
                             <button type="button"
                                     popovertarget="add-{{ day }}"
@@ -112,9 +128,14 @@
 
                                 <div class="form-group">
                                     <label for="id_celestial_object_{{ day }}">Celestial Object</label>
+
                                     <select name="celestial_object"
                                             id="id_celestial_object_{{ day }}"
                                             required>
+                                        <option value="" disabled selected>
+                                            Select a celestial object
+                                        </option>
+
                                         {% for object in celestial_objects %}
                                             <option value="{{ object.pk }}">
                                                 {{ object.name }}

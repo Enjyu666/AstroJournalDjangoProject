@@ -4,7 +4,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
 
-from equipment.forms import CreateEquipmentForm, EditEquipmentForm, DeleteEquipmentForm
+from equipment.forms import CreateEquipmentForm, EditEquipmentForm
 from equipment.models import Equipment
 
 

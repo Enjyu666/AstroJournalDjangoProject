@@ -1,20 +1,39 @@
+
 {% extends 'base.html' %}
 
+{% block title %}Edit Planned Observation | AstroJournal{% endblock %}
+
 {% block content %}
-<div class="form-container">
-    <h2>Edit Observation Target</h2>
+<section class="form-panel">
 
-    <p>Update your planned observation of {{ target.celestial_object.name }}.</p>
+    <a class="back-link"
+       href="{% url 'planner:calendar' %}?month={{ target.scheduled_date.month }}&year={{ target.scheduled_date.year }}">
+        ← Back to planner
+    </a>
 
-    <form method="post">
+    <h1>Edit planned observation</h1>
+
+    <p>
+        Update your planned observation of
+        <strong>{{ target.celestial_object.name }}</strong>.
+    </p>
+
+    <form method="post" class="styled-form" novalidate>
         {% csrf_token %}
 
         {{ form.as_p }}
 
-        <div class="form-buttons">
-            <button type="submit" class="button button-primary">Save Changes</button>
-            <a href="{% url 'planner:calendar' %}?month={{ target.scheduled_date.month }}&year={{ target.scheduled_date.year }}" class="button button-secondary">Cancel</a>
+        <div class="action-row">
+            <button type="submit" class="button button-primary">
+                Save changes
+            </button>
+
+            <a href="{% url 'planner:calendar' %}?month={{ target.scheduled_date.month }}&year={{ target.scheduled_date.year }}"
+               class="button button-secondary">
+                Cancel
+            </a>
         </div>
     </form>
-</div>
+
+</section>
 {% endblock %}

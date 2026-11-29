@@ -789,3 +789,44 @@ input:focus, select:focus, textarea:focus {
     width: auto;
     flex-shrink: 0;
 }
+
+
+.planned-target {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.planned-target-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.planned-target-info strong {
+    display: block;
+    color: var(--text);
+    margin-bottom: 5px;
+}
+
+.planned-target-info p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.planned-target-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.planned-target-actions .button {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    min-width: auto;
+    width: auto;
+}

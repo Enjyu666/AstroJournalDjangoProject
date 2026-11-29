@@ -36,20 +36,6 @@
 
     <div class="action-row">
 
-        {% if perms.objects.change_celestialobject %}
-            <a class="button button-primary"
-               href="{% url 'objects:edit' object.pk %}">
-                Edit object
-            </a>
-        {% endif %}
-
-        {% if perms.objects.delete_celestialobject %}
-            <a class="button button-danger-outline"
-               href="{% url 'objects:delete' object.pk %}">
-                Delete
-            </a>
-        {% endif %}
-
         {% if user.is_authenticated %}
             <form method="post" action="{% url 'objects:favourite' object.pk %}">
                 {% csrf_token %}
@@ -65,6 +51,22 @@
                 {% endif %}
             </form>
         {% endif %}
+
+        {% if perms.objects.change_celestialobject %}
+            <a class="button button-secondary"
+               href="{% url 'objects:edit' object.pk %}">
+                Edit object
+            </a>
+        {% endif %}
+
+        {% if perms.objects.delete_celestialobject %}
+            <a class="button button-danger-outline"
+               href="{% url 'objects:delete' object.pk %}">
+                Delete
+            </a>
+        {% endif %}
+
+
 
         <a class="button button-secondary action-right"
            href="{% url 'observations:create_from_object' object.pk %}">

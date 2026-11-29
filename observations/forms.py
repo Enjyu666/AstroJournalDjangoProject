@@ -40,9 +40,6 @@ class BaseObservationForm(forms.ModelForm):
             'celestial_object': {
                 'required': 'Please select an object.',
             },
-            'object_type': {
-                'required': 'Please select an object type.',
-            },
             'date_observed': {
                 'required': 'Please select a date.'
             },
@@ -61,9 +58,9 @@ class EditObservationForm(BaseObservationForm):
     ...
 
 
-class DeleteObservationForm(DisabledFieldsMixin, BaseObservationForm):
-
-    class Meta(BaseObservationForm.Meta):
-
-        exclude = ['rating', 'image']
+# class DeleteObservationForm(DisabledFieldsMixin, BaseObservationForm):
+#
+#     class Meta(BaseObservationForm.Meta):
+#
+#         exclude = ['rating', 'image']
 

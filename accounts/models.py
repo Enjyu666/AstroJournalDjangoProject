@@ -5,7 +5,8 @@ from objects.models import CelestialObject
 
 
 class CustomUser(AbstractUser):
-    pass
+
+    email = models.EmailField(unique=True)
 
 
 class UserProfile(models.Model):

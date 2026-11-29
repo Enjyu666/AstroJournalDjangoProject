@@ -6,7 +6,7 @@ from django.views.generic import ListView, CreateView, DetailView, UpdateView, D
 
 from equipment.models import Equipment
 from objects.models import CelestialObject
-from observations.forms import CreateObservationForm, EditObservationForm, DeleteObservationForm
+from observations.forms import CreateObservationForm, EditObservationForm
 from observations.models import ObservationLog, ObservationImage
 
 

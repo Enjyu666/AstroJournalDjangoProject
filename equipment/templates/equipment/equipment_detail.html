@@ -1,7 +1,7 @@
+
 {% extends "base.html" %}
 {% load astro_filters %}
 {% load static %}
-
 
 {% block title %}{{ equipment.name }} | AstroJournal{% endblock %}
 
@@ -15,7 +15,7 @@
     <h1>{{ equipment.name|lower_cap_case }}</h1>
 
     <img src="{% static 'images/telescope-placeholder.png' %}"
-         alt="Telescope"
+         alt="Astronomy equipment"
          class="equipment-profile-image">
 
     <dl class="detail-list">
@@ -31,9 +31,14 @@
 
     <div class="action-row">
         <a class="button button-primary"
-           href="{% url 'equipment:edit' equipment.pk %}">Edit equipment</a>
+           href="{% url 'equipment:edit' equipment.pk %}">
+            Edit equipment
+        </a>
+
         <a class="button button-danger-outline"
-           href="{% url 'equipment:delete' equipment.pk %}">Delete</a>
+           href="{% url 'equipment:delete' equipment.pk %}">
+            Delete
+        </a>
     </div>
 </section>
 {% endblock %}

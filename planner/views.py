@@ -103,6 +103,7 @@ def edit_target(request, pk):
     return render(request, 'planner/edit_target.html', context)
 
 
+@login_required()
 def delete_target(request, pk):
     target = get_object_or_404(
         ObservationTarget,

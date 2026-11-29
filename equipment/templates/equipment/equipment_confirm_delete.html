@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Delete Equipment | AstroJournal{% endblock %}
@@ -5,24 +6,26 @@
 {% block content %}
 <section class="confirmation-panel">
     <div class="warning-icon">!</div>
-    <h1>Remove this equipment?</h1>
-    <p>Are you sure you want to delete <strong>{{ equipment.name }}</strong>?</p>
 
-    <div class="styled-form">
-    {% for field in form %}
-        <p>
-            {{ field.label_tag }}
-            {{ field }}
-            {{ field.errors }}
-        </p>
-    {% endfor %}
-    </div>
+    <h1>Remove this equipment?</h1>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ equipment.name }}</strong>?
+        This action cannot be undone.
+    </p>
 
     <form method="post" class="action-row">
         {% csrf_token %}
-        <button class="button button-danger" type="submit">Yes, delete</button>
+
+        <button class="button button-danger" type="submit">
+            Yes, delete
+        </button>
+
         <a class="button button-secondary"
-           href="{% url 'equipment:details' equipment.pk %}">Cancel</a>
+           href="{% url 'equipment:details' equipment.pk %}">
+            Cancel
+        </a>
     </form>
 </section>
 {% endblock %}

@@ -41,6 +41,7 @@ class BaseEquipmentForm(forms.ModelForm):
                 'required': 'Please select equipment type.',
             }
         }
+        
 
 
 class CreateEquipmentForm(BaseEquipmentForm):
@@ -51,5 +52,5 @@ class EditEquipmentForm(BaseEquipmentForm):
     ...
 
 
-class DeleteEquipmentForm(DisabledFieldsMixin, BaseEquipmentForm):
-    ...
+# class DeleteEquipmentForm(DisabledFieldsMixin, BaseEquipmentForm):
+#     ...

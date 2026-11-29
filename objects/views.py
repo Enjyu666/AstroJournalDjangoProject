@@ -1,10 +1,10 @@
 from django.contrib.auth.mixins import PermissionRequiredMixin, LoginRequiredMixin
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import redirect, get_object_or_404
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
 from django.views import View
 
-from objects.forms import CreateObjectForm, BaseObjectForm, EditObjectForm, DeleteObjectForm
+from objects.forms import CreateObjectForm, EditObjectForm
 from objects.models import CelestialObject
 
 
@@ -33,7 +33,7 @@ class ObjectListView(ListView):
             objects = objects.filter(object_type=object_type)
 
         if search_query:
-            objects.filter(name__icontains=search_query)
+            objects = objects.filter(name__icontains=search_query)
 
         return objects.order_by('name')
 

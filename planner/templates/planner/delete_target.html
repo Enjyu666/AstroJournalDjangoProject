@@ -1,32 +1,35 @@
-```html
+
 {% extends 'base.html' %}
 
-{% block content %}
-<div class="form-container">
+{% block title %}Delete Planned Observation | AstroJournal{% endblock %}
 
-    <h2>Delete Observation Target</h2>
+{% block content %}
+<section class="confirmation-panel">
+
+    <div class="warning-icon">!</div>
+
+    <h1>Delete planned observation?</h1>
 
     <p>
         Are you sure you want to delete your planned observation of
-        <strong>{{ target.celestial_object.name }}</strong>
-        scheduled for {{ target.scheduled_date }}?
+        <strong>{{ target.celestial_object.name }}</strong>,
+        scheduled for {{ target.scheduled_date|date:"d F Y" }}?
     </p>
 
-    <form method="post">
+    <p>This action cannot be undone.</p>
+
+    <form method="post" class="action-row">
         {% csrf_token %}
 
-        <div class="form-buttons">
-            <button type="submit" class="button button-primary">
-                Yes, Delete
-            </button>
+        <button type="submit" class="button button-danger">
+            Yes, delete
+        </button>
 
-            <a href="{% url 'planner:calendar' %}?month={{ target.scheduled_date.month }}&year={{ target.scheduled_date.year }}"
-               class="button button-secondary">
-                Cancel
-            </a>
-        </div>
+        <a href="{% url 'planner:calendar' %}?month={{ target.scheduled_date.month }}&year={{ target.scheduled_date.year }}"
+           class="button button-secondary">
+            Cancel
+        </a>
     </form>
 
-</div>
+</section>
 {% endblock %}
-```

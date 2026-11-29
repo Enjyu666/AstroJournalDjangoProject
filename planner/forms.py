@@ -17,4 +17,7 @@ class CreateObservationTargetForm(BaseObservationTargetForm):
 
 
 class EditObservationTargetForm(BaseObservationTargetForm):
-    ...
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['celestial_object'].disabled = True
