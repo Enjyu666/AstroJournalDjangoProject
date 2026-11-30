@@ -41,6 +41,10 @@ class ObservationImage(models.Model):
         related_name='images'
     )
     image = models.ImageField(upload_to='observation_images/')
+    image_width_px = models.PositiveIntegerField(null=True, blank=True)
+    image_height_px = models.PositiveIntegerField(null=True, blank=True)
+    image_format = models.CharField(max_length=20, null=True, blank=True)
+    image_size_mb = models.FloatField(null=True, blank=True)
 
     def __str__(self):
         return f'{self.observation}'

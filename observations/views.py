@@ -8,6 +8,7 @@ from equipment.models import Equipment
 from objects.models import CelestialObject
 from observations.forms import CreateObservationForm, EditObservationForm
 from observations.models import ObservationLog, ObservationImage
+from observations.tasks import extract_image_metadata
 
 
 # def observation_list(request):
@@ -75,7 +76,8 @@ class ObservationCreateView(LoginRequiredMixin, CreateView):
         response = super().form_valid(form)
 
         for img in self.request.FILES.getlist('images'):
-            ObservationImage.objects.create(observation=self.object, image=img)
+            observation_image = ObservationImage.objects.create(observation=self.object, image=img)
+            extract_image_metadata.delay(observation_image.id)
 
         return response
 
@@ -171,7 +173,9 @@ class ObservationEditView(LoginRequiredMixin, UpdateView):
             photo.delete()
 
         for img in self.request.FILES.getlist('images'):
-            ObservationImage.objects.create(observation=self.object, image=img)
+            observation_image = ObservationImage.objects.create(observation=self.object, image=img)
+            extract_image_metadata.delay(observation_image.id)
+
 
         return response
 

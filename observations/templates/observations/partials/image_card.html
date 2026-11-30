@@ -1,0 +1,34 @@
+
+<div class="photo-card">
+    <a href="{{ photo.image.url }}" target="_blank">
+        <img
+            src="{{ photo.image.url }}"
+            alt="Photo from {{ photo.observation }}"
+            class="observation-photo"
+        >
+    </a>
+
+    <div class="photo-metadata">
+        <span>
+            {% if photo.image_width_px and photo.image_height_px %}
+                {{ photo.image_width_px }} × {{ photo.image_height_px }} px
+            {% else %}
+                Dimensions unavailable
+            {% endif %}
+        </span>
+
+        <span>
+            {% if photo.image_size_mb != None %}
+                {{ photo.image_size_mb }} MB
+            {% else %}
+                File size unavailable
+            {% endif %}
+        </span>
+
+        <span>
+            {{ photo.image_format|default:"Format unavailable" }}
+        </span>
+
+
+    </div>
+</div>

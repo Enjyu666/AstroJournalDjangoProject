@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Gallery | AstroJournal{% endblock %}
@@ -9,25 +10,14 @@
 {% if images %}
     <div class="observation-gallery">
         {% for photo in images %}
-            <div>
-                <a href="{{ photo.image.url }}" target="_blank">
-                    <img
-                        src="{{ photo.image.url }}"
-                        alt="Photo from {{ photo.observation }}"
-                        class="observation-photo"
-                    >
-                </a>
+            <div class="gallery-item">
+                {% include "observations/partials/image_card.html" with photo=photo %}
 
                 <p>
                     <a href="{% url 'observations:details' photo.observation.pk %}">
                         {{ photo.observation }}
                     </a>
                 </p>
-
-{#                <p>#}
-{#                    Object:#}
-{#                    {{ photo.observation.celestial_object.name }}#}
-{#                </p>#}
             </div>
         {% endfor %}
     </div>

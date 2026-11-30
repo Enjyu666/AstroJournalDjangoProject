@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% load astro_filters %}
 
@@ -32,8 +33,7 @@
             {% endfor %}
         </dd>
 
-
-    <dt>Rating</dt>
+        <dt>Rating</dt>
         <dd>
             {% if observation.rating %}
                 <span class="rating-stars">
@@ -50,7 +50,6 @@
             {% endif %}
         </dd>
 
-
         <dt>Notes</dt>
         <dd>{{ observation.notes|lower_cap_case|default:"No notes added."|linebreaksbr }}</dd>
 
@@ -63,17 +62,10 @@
 
         <div class="observation-gallery">
             {% for photo in observation.images.all %}
-                <a href="{{ photo.image.url }}" target="_blank">
-                    <img
-                        src="{{ photo.image.url }}"
-                        alt="Photo from {{ observation }}"
-                        class="observation-photo"
-                    >
-                </a>
+                {% include "observations/partials/image_card.html" with photo=photo %}
             {% endfor %}
         </div>
     {% endif %}
-
 
     <div class="action-row">
         <a class="button button-primary"
