@@ -6,10 +6,20 @@
 <section class="confirmation-panel">
     <div class="warning-icon">!</div>
     <h1>Delete this observation?</h1>
+
     <p>
-        This will permanently delete the observation of
-        <strong>{{ observation.celestial_object.name }}</strong>
-        recorded on {{ observation.date_observed|date:"d M Y" }}.
+    This will permanently delete the observation of
+    <strong>{{ observation.celestial_object.name }}</strong>
+    recorded on {{ observation.date_observed|date:"d M Y" }}.
+    </p>
+
+    <p>
+        Any images attached to this observation will also be deleted
+        and will no longer be available in your gallery.
+    </p>
+
+    <p>
+        This action cannot be undone.
     </p>
 
     <div class="styled-form">

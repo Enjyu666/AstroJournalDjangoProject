@@ -1,6 +1,9 @@
 from django.core.validators import MinLengthValidator
 from django.db import models
 
+from ExamProject.validators import validate_image
+
+
 class CelestialObject(models.Model):
 
     class ObjectTypeChoice(models.TextChoices):
@@ -31,7 +34,8 @@ class CelestialObject(models.Model):
     image = models.ImageField(
         upload_to='celestial_object_images/',
         blank=True,
-        null=True
+        null=True,
+        validators=[validate_image]
     )
 
     def __str__(self):

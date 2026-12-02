@@ -1,6 +1,7 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
+from ExamProject.validators import validate_image
 from objects.models import CelestialObject
 
 
@@ -17,7 +18,9 @@ class UserProfile(models.Model):
     profile_picture = models.ImageField(
         blank=True,
         null=True,
-        upload_to='user_profile_images/'
+        upload_to='user_profile_images/',
+        default='media/user_profile_images/profile-placeholder_elu5vf',
+        validators=[validate_image]
     )
     is_public = models.BooleanField(default=False)
 

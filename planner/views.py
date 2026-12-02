@@ -1,10 +1,9 @@
 import calendar
 from datetime import date, timedelta
-from multiprocessing import context
-from pydoc import render_doc
 
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
+from django.utils import timezone
 
 from objects.models import CelestialObject
 from planner.forms import CreateObservationTargetForm, EditObservationTargetForm
@@ -13,7 +12,7 @@ from planner.models import ObservationTarget
 
 @login_required()
 def calendar_view(request):
-    current_date = date.today()
+    current_date = timezone.localdate()
     current_month = int(request.GET.get('month', current_date.month))
     current_year = int(request.GET.get('year', current_date.year))
 
@@ -55,7 +54,8 @@ def calendar_view(request):
         'previous_year': previous_year,
         'next_month': next_month,
         'next_year': next_year,
-        'celestial_objects': celestial_objects
+        'celestial_objects': celestial_objects,
+        'today': current_date
     }
 
     return render(request, 'planner/calendar.html', context)
@@ -65,6 +65,9 @@ def calendar_view(request):
 def create_target(request, year, month, day):
     form = CreateObservationTargetForm(request.POST or None)
     target_date = date(year, month, day)
+
+    if target_date < timezone.localdate():
+        return redirect(f'/planner/?month={month}&year={year}')
 
     if request.method == 'POST' and form.is_valid():
         form.instance.user = request.user

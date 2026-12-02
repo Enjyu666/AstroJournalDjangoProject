@@ -31,7 +31,8 @@
                 {% if day == 0 %}
                     <div class="calendar-day empty-day"></div>
                 {% else %}
-                    <div class="calendar-day">
+
+                    <div class="calendar-day{% if current_year < today.year or current_year == today.year and current_month < today.month or current_year == today.year and current_month == today.month and day < today.day %} past-date{% elif current_year == today.year and current_month == today.month and day == today.day %} today{% endif %}">
 
                         <span class="calendar-date">{{ day }}</span>
 
@@ -51,12 +52,14 @@
                                 popovertarget="day-{{ day }}">
                         </button>
 
-                        <!-- Direct add button -->
-                        <button type="button"
-                                class="add-target-button"
-                                popovertarget="add-{{ day }}">
-                            +
-                        </button>
+                        <!-- Direct add button: future dates and today only -->
+                        {% if current_year > today.year or current_year == today.year and current_month > today.month or current_year == today.year and current_month == today.month and day >= today.day %}
+                            <button type="button"
+                                    class="add-target-button"
+                                    popovertarget="add-{{ day }}">
+                                +
+                            </button>
+                        {% endif %}
 
                         <!-- Daily schedule popup -->
                         <div id="day-{{ day }}" popover="auto" class="day-popup">
@@ -71,91 +74,95 @@
                             <h3>{{ day }} {{ month_name }} {{ current_year }}</h3>
                             <h4>Planned targets</h4>
 
-                            {% with has_targets=False %}
-                                {% for target in targets %}
-                                    {% if target.scheduled_date.day == day %}
+                            {% for target in targets %}
+                                {% if target.scheduled_date.day == day %}
 
-                                        <div class="planned-target">
-                                            <div class="planned-target-info">
-                                                <strong>{{ target.celestial_object.name }}</strong>
+                                    <div class="planned-target">
+                                        <div class="planned-target-info">
+                                            <strong>{{ target.celestial_object.name }}</strong>
 
-                                                <p>
-                                                    {{ target.notes|default:"No notes added."|linebreaksbr }}
-                                                </p>
-                                            </div>
-
-                                            <div class="planned-target-actions">
-                                                <a href="{% url 'planner:edit_target' target.pk %}"
-                                                   class="button button-secondary">
-                                                    Edit
-                                                </a>
-
-                                                <a href="{% url 'planner:delete_target' target.pk %}"
-                                                   class="button button-danger-outline">
-                                                    Delete
-                                                </a>
-                                            </div>
+                                            <p>
+                                                {{ target.notes|default:"No notes added."|linebreaksbr }}
+                                            </p>
                                         </div>
 
-                                    {% endif %}
-                                {% endfor %}
-                            {% endwith %}
+                                        <div class="planned-target-actions">
+                                            <a href="{% url 'planner:edit_target' target.pk %}"
+                                               class="button button-secondary">
+                                                Edit
+                                            </a>
 
-                            <button type="button"
-                                    popovertarget="add-{{ day }}"
-                                    class="button button-primary add-target-link">
-                                + Add target
-                            </button>
+                                            <a href="{% url 'planner:delete_target' target.pk %}"
+                                               class="button button-danger-outline">
+                                                Delete
+                                            </a>
+                                        </div>
+                                    </div>
 
-                        </div>
+                                {% endif %}
+                            {% endfor %}
 
-                        <!-- Add target popup -->
-                        <div id="add-{{ day }}" popover="auto" class="day-popup">
-
-                            <button type="button"
-                                    popovertarget="add-{{ day }}"
-                                    popovertargetaction="hide"
-                                    class="popup-close">
-                                &times;
-                            </button>
-
-                            <h3>Schedule an Observation</h3>
-                            <p>{{ day }} {{ month_name }} {{ current_year }}</p>
-
-                            <form method="post"
-                                  action="{% url 'planner:create_target' current_year current_month day %}">
-                                {% csrf_token %}
-
-                                <div class="form-group">
-                                    <label for="id_celestial_object_{{ day }}">Celestial Object</label>
-
-                                    <select name="celestial_object"
-                                            id="id_celestial_object_{{ day }}"
-                                            required>
-                                        <option value="" disabled selected>
-                                            Select a celestial object
-                                        </option>
-
-                                        {% for object in celestial_objects %}
-                                            <option value="{{ object.pk }}">
-                                                {{ object.name }}
-                                            </option>
-                                        {% endfor %}
-                                    </select>
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="id_notes_{{ day }}">Notes</label>
-                                    <textarea name="notes"
-                                              id="id_notes_{{ day }}"></textarea>
-                                </div>
-
-                                <button type="submit" class="button button-primary">
-                                    Add to Planner
+                            <!-- Add target link: future dates and today only -->
+                            {% if current_year > today.year or current_year == today.year and current_month > today.month or current_year == today.year and current_month == today.month and day >= today.day %}
+                                <button type="button"
+                                        popovertarget="add-{{ day }}"
+                                        class="button button-primary add-target-link">
+                                    + Add target
                                 </button>
-                            </form>
+                            {% endif %}
 
                         </div>
+
+                        <!-- Add target popup: future dates and today only -->
+                        {% if current_year > today.year or current_year == today.year and current_month > today.month or current_year == today.year and current_month == today.month and day >= today.day %}
+                            <div id="add-{{ day }}" popover="auto" class="day-popup">
+
+                                <button type="button"
+                                        popovertarget="add-{{ day }}"
+                                        popovertargetaction="hide"
+                                        class="popup-close">
+                                    &times;
+                                </button>
+
+                                <h3>Schedule an Observation</h3>
+                                <p>{{ day }} {{ month_name }} {{ current_year }}</p>
+
+                                <form method="post"
+                                      action="{% url 'planner:create_target' current_year current_month day %}">
+                                    {% csrf_token %}
+
+                                    <div class="form-group">
+                                        <label for="id_celestial_object_{{ day }}">Celestial Object</label>
+
+                                        <select name="celestial_object"
+                                                id="id_celestial_object_{{ day }}"
+                                                required>
+                                            <option value="" disabled selected>
+                                                Select a celestial object
+                                            </option>
+
+                                            {% for object in celestial_objects %}
+                                                <option value="{{ object.pk }}">
+                                                    {{ object.name }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="id_notes_{{ day }}">Notes</label>
+                                        <textarea name="notes"
+                                                  placeholder="e.g. @3am"
+                                                  id="id_notes_{{ day }}"></textarea>
+                                    </div>
+
+                                    <button type="submit" class="button button-primary">
+                                        Add to Planner
+                                    </button>
+                                </form>
+
+                            </div>
+                        {% endif %}
 
                     </div>
                 {% endif %}

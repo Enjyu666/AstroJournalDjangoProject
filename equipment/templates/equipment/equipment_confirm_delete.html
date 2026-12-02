@@ -9,11 +9,19 @@
 
     <h1>Remove this equipment?</h1>
 
+    <p>Are you sure you want to delete <strong>{{ equipment.name }}</strong>?</p>
+
     <p>
-        Are you sure you want to delete
-        <strong>{{ equipment.name }}</strong>?
-        This action cannot be undone.
+        This equipment will no longer be associated with your observations,
+        and you will no longer be able to see which equipment was used.
     </p>
+
+    <p>
+        You can later associate different equipment from the observation's
+        Edit Entry page.
+    </p>
+
+    <p>This action cannot be undone.</p>
 
     <form method="post" class="action-row">
         {% csrf_token %}

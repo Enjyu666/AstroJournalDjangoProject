@@ -16,12 +16,29 @@ class CustomRegistrationForm(UserCreationForm):
 class UserProfileForm(forms.ModelForm):
 
     username = forms.CharField(max_length=150, disabled=True)
-    first_name = forms.CharField(max_length=50, required=False)
-    last_name = forms.CharField(max_length=50, required=False)
+    first_name = forms.CharField(
+        max_length=50,
+        required=False,
+        widget=forms.TextInput(attrs={'placeholder': 'Galileo (Optional)'})
+    )
+    last_name = forms.CharField(
+        max_length=50,
+        required=False,
+        widget=forms.TextInput(attrs={'placeholder': 'Galilei (Optional)'})
+    )
 
     class Meta:
         model = UserProfile
         fields = ['username', 'first_name', 'last_name', 'location', 'bio', 'profile_picture', 'is_public']
+        widgets = {
+            'location': forms.TextInput(attrs={
+                'placeholder': 'e.g Plovdiv, BG (Optional)'
+            }),
+            'bio': forms.Textarea(attrs={
+                'placeholder': 'What keeps you reaching for the stars? '
+                               'Share few words about the astronomer behind the telescope... (Optional)'
+            })
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

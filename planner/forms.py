@@ -8,6 +8,11 @@ class BaseObservationTargetForm(forms.ModelForm):
     class Meta:
         model = ObservationTarget
         exclude = ['user']
+        widgets = {
+            'notes': forms.Textarea(attrs={
+                'placeholder': 'e.g @3am'
+            })
+        }
 
 
 class CreateObservationTargetForm(BaseObservationTargetForm):

@@ -1,5 +1,6 @@
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.core.exceptions import ValidationError
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
@@ -9,6 +10,7 @@ from objects.models import CelestialObject
 from observations.forms import CreateObservationForm, EditObservationForm
 from observations.models import ObservationLog, ObservationImage
 from observations.tasks import extract_image_metadata
+from ExamProject.validators import validate_image
 
 
 # def observation_list(request):
@@ -72,10 +74,20 @@ class ObservationCreateView(LoginRequiredMixin, CreateView):
     success_url = reverse_lazy('observations:observation_list')
 
     def form_valid(self, form):
+
+        images = self.request.FILES.getlist('images')
+
+        try:
+            for img in images:
+                validate_image(img)
+        except ValidationError as err:
+            form.add_error(None, err)
+            return self.form_invalid(form)
+
         form.instance.user = self.request.user
         response = super().form_valid(form)
 
-        for img in self.request.FILES.getlist('images'):
+        for img in images:
             observation_image = ObservationImage.objects.create(observation=self.object, image=img)
             extract_image_metadata.delay(observation_image.id)
 
@@ -161,6 +173,16 @@ class ObservationEditView(LoginRequiredMixin, UpdateView):
         return form
 
     def form_valid(self, form):
+
+        images = self.request.FILES.getlist('images')
+
+        try:
+            for img in images:
+                validate_image(img)
+        except ValidationError as err:
+            form.add_error(None, err)
+            return self.form_invalid(form)
+
         response = super().form_valid(form)
 
         for img_pk in self.request.POST.getlist('delete_images'):
@@ -172,7 +194,7 @@ class ObservationEditView(LoginRequiredMixin, UpdateView):
             photo.image.delete(save=False)
             photo.delete()
 
-        for img in self.request.FILES.getlist('images'):
+        for img in images:
             observation_image = ObservationImage.objects.create(observation=self.object, image=img)
             extract_image_metadata.delay(observation_image.id)
 

@@ -883,3 +883,17 @@ input:focus, select:focus, textarea:focus {
     min-width: auto;
     width: auto;
 }
+
+.calendar-day.past-date {
+    background-color: #142642;
+    color: #999;
+}
+
+.calendar-day.past-date .calendar-date {
+    color: #999;
+}
+
+.calendar-day.today {
+    border: 2px solid #6c9bcf;
+}
+

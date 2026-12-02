@@ -1,5 +1,6 @@
 from django.db import models
 
+from ExamProject.validators import validate_image
 from accounts.models import CustomUser
 from equipment.models import Equipment
 from objects.models import CelestialObject
@@ -40,7 +41,10 @@ class ObservationImage(models.Model):
         on_delete=models.CASCADE,
         related_name='images'
     )
-    image = models.ImageField(upload_to='observation_images/')
+    image = models.ImageField(
+        upload_to='observation_images/',
+        validators=[validate_image]
+    )
     image_width_px = models.PositiveIntegerField(null=True, blank=True)
     image_height_px = models.PositiveIntegerField(null=True, blank=True)
     image_format = models.CharField(max_length=20, null=True, blank=True)
