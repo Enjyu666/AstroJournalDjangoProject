@@ -75,7 +75,7 @@
                 <h2>{{ obj.name|truncatechars:30 }}</h2>
 
                 <p>
-                    {{ obj.description|lower_cap_case|truncatechars:30|default:"No description added yet." }}
+                    {{ obj.description|truncatechars:80|default:"No description added yet." }}
                 </p>
 
                 <a class="text-link"

@@ -1,0 +1,162 @@
+[
+{
+  "model": "objects.celestialobject",
+  "pk": 4,
+  "fields": {
+    "name": "Earth",
+    "object_type": "Planet",
+    "description": "The third planet from the Sun and the only known world to support life.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 5,
+  "fields": {
+    "name": "Jupiter",
+    "object_type": "Planet",
+    "description": "The largest planet in the Solar System, famous for its Great Red Spot and many moons.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 6,
+  "fields": {
+    "name": "Sun",
+    "object_type": "Star",
+    "description": "The star at the centre of our Solar System, providing the light and energy that sustain life on Earth.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 7,
+  "fields": {
+    "name": "Sirius",
+    "object_type": "Star",
+    "description": "The brightest star in Earth's night sky, located in the constellation Canis Major.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 8,
+  "fields": {
+    "name": "Orion",
+    "object_type": "Constellation",
+    "description": "A prominent constellation recognised by the three bright stars forming Orion's Belt.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 9,
+  "fields": {
+    "name": "Ursa Major",
+    "object_type": "Constellation",
+    "description": "A large northern constellation containing the familiar Big Dipper asterism.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 10,
+  "fields": {
+    "name": "Moon",
+    "object_type": "Satellite",
+    "description": "Earth's natural satellite, influencing ocean tides and completing an orbit approximately every 27 days.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 11,
+  "fields": {
+    "name": "International Space Station",
+    "object_type": "Satellite",
+    "description": "A habitable research station orbiting Earth, serving as a laboratory for scientific experiments.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 12,
+  "fields": {
+    "name": "Pleiades",
+    "object_type": "Cluster",
+    "description": "An open star cluster also known as the Seven Sisters, visible to the naked eye.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 13,
+  "fields": {
+    "name": "Omega Centauri",
+    "object_type": "Cluster",
+    "description": "A massive globular cluster containing millions of stars, visible from the Southern Hemisphere.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 14,
+  "fields": {
+    "name": "Orion Nebula",
+    "object_type": "Nebula",
+    "description": "A bright emission nebula and stellar nursery where new stars are forming.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 15,
+  "fields": {
+    "name": "Crab Nebula",
+    "object_type": "Nebula",
+    "description": "A supernova remnant in Taurus, created by a stellar explosion observed in 1054.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 16,
+  "fields": {
+    "name": "Halley's Comet",
+    "object_type": "Comet",
+    "description": "A famous periodic comet that returns to the inner Solar System approximately every 76 years.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 17,
+  "fields": {
+    "name": "Comet NEOWISE",
+    "object_type": "Comet",
+    "description": "A comet that became visible to the naked eye in 2020, producing a prominent tail.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 18,
+  "fields": {
+    "name": "Andromeda Galaxy",
+    "object_type": "Galaxy",
+    "description": "The nearest large spiral galaxy to the Milky Way, approximately 2.5 million light-years away.",
+    "image": ""
+  }
+},
+{
+  "model": "objects.celestialobject",
+  "pk": 19,
+  "fields": {
+    "name": "Milky Way",
+    "object_type": "Galaxy",
+    "description": "The barred spiral galaxy containing our Solar System and billions of other stars.",
+    "image": ""
+  }
+}
+]

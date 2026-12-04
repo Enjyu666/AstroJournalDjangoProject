@@ -29,3 +29,6 @@ class UserProfile(models.Model):
         blank=True,
         related_name='favourited_by'
     )
+
+    def __str__(self):
+        return f'{self.user.username} ({self.user.email})'
