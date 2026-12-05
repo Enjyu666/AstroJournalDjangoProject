@@ -1,6 +1,5 @@
 from django import forms
 
-from ExamProject.mixins import DisabledFieldsMixin
 from objects.models import CelestialObject
 
 
@@ -46,8 +45,3 @@ class CreateObjectForm(BaseObjectForm):
 class EditObjectForm(BaseObjectForm):
     ...
 
-
-# class DeleteObjectForm(DisabledFieldsMixin, BaseObjectForm):
-#
-#     class Meta(BaseObjectForm.Meta):
-#         exclude = ['image']

@@ -5,8 +5,8 @@ app_name = 'observations'
 
 urlpatterns = [
     path('', views.ObservationListView.as_view(), name='observation_list'),
-    path('gallery/', views.gallery, name='gallery'),
-    path('filter/', views.filter_observations_by_object, name='filter'),
+    path('gallery/', views.ObservationGalleryView.as_view(), name='gallery'),
+    path('filter/', views.ObservationFilterByObjectView.as_view(), name='filter'),
     path('create/', include([
         path('', views.ObservationCreateView.as_view(), name='create'),
         path('from-object/<int:pk>/', views.ObservationCreateView.as_view(), name='create_from_object')

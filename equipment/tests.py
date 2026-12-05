@@ -7,7 +7,7 @@ from accounts.models import CustomUser
 from equipment.models import Equipment
 
 
-class EquipmentTets(TestCase):
+class EquipmentTests(TestCase):
 
     def setUp(self):
         Group.objects.create(name='Catalogue Viewers')

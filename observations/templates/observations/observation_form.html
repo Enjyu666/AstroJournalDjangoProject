@@ -10,6 +10,33 @@
     </a>
 
     <span class="eyebrow">YOUR NIGHT-SKY DIARY</span>
+
+    {% if not has_equipment %}
+        <div class="welcome-note equipment-notice">
+            <div>
+                <h3 class="equipment-notice-title">
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="22" height="22"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="#ffffff"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="m10.5 20.5 3-7.5"/>
+                        <path d="m14 13 3 7.5"/>
+                        <path d="m8 13 8-8 3 3-8 8z"/>
+                        <path d="m5 10 3-3 3 3-3 3z"/>
+                        <path d="m16 5 2-2 3 3-2 2"/>
+                    </svg>
+                    Before you observe...
+                </h3>
+                <p>You haven't added any equipment yet. Before recording an observation, you need to add at least one piece of equipment.</p>
+                <a href="{% url 'equipment:create' %}" class="text-link">+ Add your first piece of equipment →</a>
+            </div>
+        </div>
+    {% endif %}
+
     <h1>{% if form.instance.pk %}Edit observation{% else %}Log an observation{% endif %}</h1>
     <p>Record what you saw and how you observed it.</p>
 

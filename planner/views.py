@@ -2,8 +2,10 @@ import calendar
 from datetime import date, timedelta
 
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.shortcuts import render, redirect
 from django.utils import timezone
+from django.views.generic import UpdateView, DeleteView
 
 from objects.models import CelestialObject
 from planner.forms import CreateObservationTargetForm, EditObservationTargetForm
@@ -83,48 +85,36 @@ def create_target(request, year, month, day):
     return render(request, 'planner/create_target.html', context)
 
 
-@login_required()
-def edit_target(request, pk):
-    target = get_object_or_404(
-        ObservationTarget,
-        pk=pk,
-        user=request.user
-    )
-    form = EditObservationTargetForm(request.POST or None, instance=target)
 
-    if request.method == 'POST' and form.is_valid():
-        form.save()
+class ObservationTargetEditView(LoginRequiredMixin, UpdateView):
+    model = ObservationTarget
+    form_class = EditObservationTargetForm
+    template_name = 'planner/edit_target.html'
+    context_object_name = 'target'
 
-        return redirect(f'/planner/?month={target.scheduled_date.month}&year={target.scheduled_date.year}')
+    def get_queryset(self):
+        return ObservationTarget.objects.filter(user=self.request.user)
 
-
-    context = {
-        'form': form,
-        'target': target
-    }
-
-    return render(request, 'planner/edit_target.html', context)
+    def get_success_url(self):
+        return (
+        f'/planner/?month={self.object.scheduled_date.month}'
+        f'&year={self.object.scheduled_date.year}'
+        )
 
 
-@login_required()
-def delete_target(request, pk):
-    target = get_object_or_404(
-        ObservationTarget,
-        pk=pk,
-        user=request.user
-    )
+class ObservationTargetDeleteView(LoginRequiredMixin, DeleteView):
+    model = ObservationTarget
+    template_name = 'planner/delete_target.html'
+    context_object_name = 'target'
 
-    target_date = target.scheduled_date
+    def get_queryset(self):
+        return ObservationTarget.objects.filter(user=self.request.user)
 
-    if request.method == 'POST':
-        target.delete()
-        return redirect(f'/planner/?month={target_date.month}&year={target_date.year}')
-
-    context = {
-        'target': target
-    }
-
-    return render(request, 'planner/delete_target.html', context)
+    def get_success_url(self):
+        return (
+            f'/planner/?month={self.object.scheduled_date.month}'
+            f'&year={self.object.scheduled_date.year}'
+        )
 
 
 

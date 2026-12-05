@@ -2,10 +2,6 @@ from django.contrib import admin
 
 from planner.models import ObservationTarget
 
-#
-# @admin.register(ObservationPlan)
-# class ObservationPlanAdmin(admin.ModelAdmin):
-#     ...
 
 
 @admin.register(ObservationTarget)

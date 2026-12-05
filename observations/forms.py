@@ -1,6 +1,5 @@
 from django import forms
 
-from ExamProject.mixins import DisabledFieldsMixin
 from observations.models import ObservationLog
 
 
@@ -8,7 +7,6 @@ class BaseObservationForm(forms.ModelForm):
 
     class Meta:
         model = ObservationLog
-        # fields = '__all__'
         exclude = ['user']
         widgets = {
             'date_observed': forms.DateTimeInput(
@@ -58,9 +56,4 @@ class EditObservationForm(BaseObservationForm):
     ...
 
 
-# class DeleteObservationForm(DisabledFieldsMixin, BaseObservationForm):
-#
-#     class Meta(BaseObservationForm.Meta):
-#
-#         exclude = ['rating', 'image']
 

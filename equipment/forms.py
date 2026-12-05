@@ -1,6 +1,5 @@
 from django import forms
 
-from ExamProject.mixins import DisabledFieldsMixin
 from equipment.models import Equipment
 
 
@@ -17,7 +16,6 @@ class BaseEquipmentForm(forms.ModelForm):
 
     class Meta:
         model = Equipment
-        # fields = '__all__'
         exclude = ['user']
         widgets = {
             'name': forms.TextInput(attrs={
@@ -41,7 +39,7 @@ class BaseEquipmentForm(forms.ModelForm):
                 'required': 'Please select equipment type.',
             }
         }
-        
+
 
 
 class CreateEquipmentForm(BaseEquipmentForm):
@@ -51,6 +49,3 @@ class CreateEquipmentForm(BaseEquipmentForm):
 class EditEquipmentForm(BaseEquipmentForm):
     ...
 
-
-# class DeleteEquipmentForm(DisabledFieldsMixin, BaseEquipmentForm):
-#     ...
