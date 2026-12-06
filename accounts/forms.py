@@ -51,6 +51,12 @@ class UserProfileForm(forms.ModelForm):
     def save(self, commit = True):
         profile = super().save(commit=commit)
 
+        if not profile.profile_picture:
+            profile.profile_picture = UserProfile._meta.get_field('profile_picture').get_default()
+
+            if commit:
+                profile.save(update_fields=['profile_picture'])
+
         profile.user.first_name = self.cleaned_data['first_name']
         profile.user.last_name = self.cleaned_data['last_name']
         profile.user.save()

@@ -2,10 +2,12 @@ from PIL import Image
 from django.core.exceptions import ValidationError
 
 
-def validate_image(image):
 
-    IMG_SIZE_MB = 5
-    ALLOWED_IMG_FORMATS = ['JPEG', 'PNG']
+IMG_SIZE_MB = 5
+ALLOWED_IMG_FORMATS = ['JPEG', 'PNG']
+
+
+def validate_image(image):
 
     if image.size > IMG_SIZE_MB * 1024 * 1024:
         raise ValidationError(f'Image size cannot exceed {IMG_SIZE_MB}MB.')

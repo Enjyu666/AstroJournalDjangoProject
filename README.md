@@ -1,41 +1,101 @@
 # 🔭 AstroJournal
 
-AstroJournal is a Django web application for keeping a personal astronomy journal.
-Users can manage celestial objects, record observations, track the equipment used,
-and browse their observation history.
+AstroJournal is a Django web application for astronomy enthusiasts who want to organise their observations, keep track of their equipment, and explore the night sky.
+
+Users can browse a catalogue of celestial objects, record and rate their observations, upload images, manage their astronomy equipment, and plan future observing sessions.
+
+**Live application:** http://13.53.201.222
 
 ## ✨ Features
 
-- Create, view, edit, and delete celestial objects.
-- Manage astronomy equipment.
-- Record observations of celestial objects.
-- Associate equipment with observations.
-- Rate observations and add notes and images.
-- Filter objects and equipment by type and observations by celestial object.
-- Browse observation entries and images.
+### Accounts and profiles
 
-## 🚀 Technologies
+- User registration, login and logout.
+- Custom user model with unique email addresses.
+- Personal profiles with profile pictures, location and biography.
+- Users can choose whether their profiles are public or private.
+- Private profiles are accessible only to their owners.
+- New users are assigned the catalogue viewer role.
 
-- Python
-- Django
-- PostgreSQL
-- HTML and CSS
+### Celestial object catalogue
 
-## 🌌 Requirements
+- Browse celestial objects, including planets, stars, constellations, satellites, clusters, nebulae, comets and galaxies.
+- View individual object details.
+- Search and filter objects by type.
+- Add objects to and remove them from a personal favourites list.
+- Create, edit and delete catalogue entries according to user permissions.
 
-- Python
+### Astronomy equipment
+
+- Add, view, edit and delete personal equipment.
+- Filter equipment by type.
+- Associate equipment with observation records.
+- Users can access and manage only their own equipment.
+
+### Observation journal
+
+- Create, view, edit and delete observation records.
+- Associate observations with celestial objects and personal equipment.
+- Add observation dates, locations, notes and ratings.
+- Upload multiple images to an observation.
+- Browse uploaded images in an image gallery.
+- View image metadata, including dimensions, format and file size.
+- Filter observations by celestial object or object type.
+- Users can access and manage only their own observations.
+
+### Observation planner
+
+- View planned observations in a monthly calendar.
+- Schedule future observing sessions for celestial objects.
+- Add notes to planned targets.
+- Edit and delete personal targets.
+- Navigate between calendar months.
+
+### Additional functionality
+
+- Role-based catalogue permissions using Django groups.
+- REST API built with Django REST Framework, including public catalogue endpoints and authenticated observation access.
+- Asynchronous image metadata extraction using Celery and Redis.
+- Image validation for file format, validity and maximum upload size.
+- Custom 404 and 500 error pages.
+
+## 🛠️ Technologies
+
+- **Python 3.14.3** – development environment
+- **Django 6.1.2** – web framework
+- **PostgreSQL** – relational database
+- **Django REST Framework** – REST API
+- **Celery** – asynchronous task processing
+- **Redis** – Celery message broker
+- **Cloudinary** – image and media storage
+- **Pillow** – image processing and metadata extraction
+- **HTML and CSS** – frontend
+- **Gunicorn and Nginx** – production application server and web server
+- **Amazon Web Services (AWS EC2)** – production hosting
+
+The production environment uses Python 3.12.3.
+
+## 📋 Requirements
+
+To run the project locally, you will need:
+
+- Python 3.14.3 (or a compatible Python version)
 - PostgreSQL
 - pip
+- A Cloudinary account for media storage
+- A Redis instance for asynchronous task processing
 
-## 💫 Installation and Setup
+## 🚀 Installation and Setup
 
 ### 1. Clone the repository
 
-Clone [this repository](https://github.com/Enjyu666/AstroJournalDjangoProject) from GitHub and open the project directory containing `manage.py`.
+```bash
+git clone https://github.com/Enjyu666/AstroJournalDjangoProject.git
+```
 
 ### 2. Create and activate a virtual environment
 
-Create a virtual environment:
+Create the virtual environment:
 
 ```bash
 python -m venv .venv
@@ -43,55 +103,100 @@ python -m venv .venv
 
 On Windows, activate it with:
 
-```bash
+```powershell
 .venv\Scripts\activate
 ```
 
+On Linux or macOS:
+
+```bash
+source .venv/bin/activate
+```
+
 ### 3. Install dependencies
+
+Install the required Python packages:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
+### 4. Configure environment variables
 
-### 4. Configure PostgreSQL
+Create a `.env` file in the project root, alongside `manage.py`.
 
-Install PostgreSQL and ensure the PostgreSQL server is running.
+The application reads its configuration and sensitive credentials from environment variables. The following is an example configuration:
 
-Create a database and a PostgreSQL user with permission to access it.
+```dotenv
+DJANGO_SECRET_KEY=your_secret_key
+DJANGO_DEBUG=False
+DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+DJANGO_CSRF_TRUSTED_ORIGINS=http://localhost:8000
 
-By default, the project uses the following database settings:
+DB_NAME=astro_journal_advanced
+DB_USER=your_postgresql_user
+DB_PASSWORD=your_postgresql_password
+DB_HOST=127.0.0.1
+DB_PORT=5432
 
-- Database name: `astro_journal`
-- Username: `postgres`
-- Password: `postgres`
-- Host: `127.0.0.1`
-- Port: `5432`
+REDIS_USERNAME=default
+REDIS_PASSWORD=your_redis_password
+REDIS_HOST=your_redis_host
+REDIS_PORT=your_redis_port
 
-If your PostgreSQL setup uses different values, configure the following environment variables before running the application:
+CLOUDINARY_URL=cloudinary://API_KEY:API_SECRET@CLOUD_NAME
+```
 
-- `DB_NAME` — database name
-- `DB_USER` — PostgreSQL username
-- `DB_PASSWORD` — PostgreSQL password
-- `DB_HOST` — database host
-- `DB_PORT` — database port
+Replace the example values with your own credentials and configuration.
 
-If an environment variable is not set, the project uses its corresponding default value.
+**Important:** Keep your actual `.env` file private. It contains sensitive information and must not be committed to GitHub. The example above contains placeholders only.
 
-The database and PostgreSQL user must already exist, and the user must have permission to access the database.
+### 5. Configure PostgreSQL
 
+Install PostgreSQL and make sure the database server is running.
 
-### 5. Apply database migrations
+Create a database and a PostgreSQL user with permission to access it. The database connection is configured through the environment variables described above.
 
-Run:
+The database and user must exist before running migrations.
+
+### 6. Apply database migrations and load the initial catalogue
+
+Run the migrations:
 
 ```bash
 python manage.py migrate
 ```
 
-This creates the database tables required by the application.
+Load the initial catalogue:
 
-### 6. Start the development server
+```bash
+python manage.py loaddata objects.json
+```
+
+The included fixture populates a fresh database with the 16 initial celestial objects used by the application.
+
+### 7. Create an administrator account
+
+Run:
+
+```bash
+python manage.py createsuperuser
+```
+
+Follow the prompts to create an administrator account.
+
+### 8. Configure user groups
+
+Before allowing users to register, create the following groups through the Django administration panel:
+
+- `Catalogue Viewers`
+- `Catalogue Editors`
+
+Configure the appropriate catalogue permissions for each group. New registered users are automatically assigned to the Catalogue Viewers group.
+
+### 9. Start the development server
+
+Run:
 
 ```bash
 python manage.py runserver
@@ -99,8 +204,58 @@ python manage.py runserver
 
 Open the local development address shown in the terminal in your browser.
 
+## ⚙️ Additional Configuration
+
+### Cloudinary
+
+AstroJournal uses Cloudinary to store uploaded media files, including profile pictures and observation images.
+
+Create a Cloudinary account and configure the `CLOUDINARY_URL` environment variable with your account credentials.
+
+### Redis and Celery
+
+Celery processes image metadata extraction asynchronously, while Redis acts as its message broker.
+
+Configure the Redis connection variables in `.env` using your Redis instance credentials.
+
+For asynchronous image processing during development, start a Celery worker in a separate terminal:
+
+```bash
+celery -A ExamProject worker --loglevel=info
+```
+
+### Testing
+
+The project includes automated Django tests covering application functionality, access restrictions, ownership and custom validation logic.
+
+Run the test suite with:
+
+```bash
+python manage.py test
+```
+
+## ☁️ Deployment
+
+AstroJournal is deployed on an Amazon EC2 instance running Ubuntu.
+
+The production setup uses:
+
+- Nginx as the web server and reverse proxy.
+- Gunicorn to run the Django application.
+- PostgreSQL for database storage.
+- Celery and Redis for asynchronous tasks.
+- Cloudinary for uploaded media.
+
+**Live application:** http://13.53.201.222
+
+The production database contains the populated catalogue. A fresh local database can be populated using the included `celestial_objects` fixture.
+
+Environment-specific settings and credentials are configured separately from the source code.
+
 ## 📜 Notes
 
-- The PostgreSQL database must be created locally before running migrations.
-- The project does not include pre-populated application data. Create celestial objects, equipment, and observations through the application's interface.
-- Uploaded images are stored locally according to the Django media settings.
+- A PostgreSQL database and user must be created before running migrations.
+- The initial catalogue can be loaded using the included fixture after migrations have been applied.
+- Cloudinary and Redis require their own accounts or configured instances.
+- Uploaded media is stored using Cloudinary rather than the local filesystem.
+- Never commit secret keys, database passwords, API credentials or the `.env` file to version control.

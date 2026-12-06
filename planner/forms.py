@@ -11,7 +11,12 @@ class BaseObservationTargetForm(forms.ModelForm):
         widgets = {
             'notes': forms.Textarea(attrs={
                 'placeholder': 'e.g @3am'
-            })
+            }),
+            'scheduled_date': forms.DateInput(
+                format='%Y-%m-%d',
+                attrs={
+                    'type': 'date',
+                }),
         }
 
 
