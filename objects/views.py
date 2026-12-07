@@ -86,6 +86,9 @@ class FavouriteObjectView(LoginRequiredMixin, View):
         else:
             user_profile.favourite_objects.add(celestial_object)
 
+        if request.POST.get('return_to') == 'favourites':
+            return redirect('objects:favourites')
+
         return redirect('objects:details', pk=pk)
 
 

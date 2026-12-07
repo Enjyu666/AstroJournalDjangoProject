@@ -82,10 +82,32 @@ h3 { font-size: 1.15rem; }
 }
 
 .nav-links a {
+    display: inline-block;
+    margin: -5px -9px;
+    padding: 5px 9px;
+    border-radius: 8px;
     color: var(--muted);
     font-size: 0.95rem;
+    transition: color 0.2s ease,
+                background-color 0.2s ease,
+                box-shadow 0.2s ease;
 }
-.nav-links a:hover { color: var(--text); }
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text);
+    background-color: rgba(139, 189, 255, 0.07);
+    box-shadow:
+        0 0 10px rgba(139, 189, 255, 0.16),
+        0 0 20px rgba(139, 189, 255, 0.07);
+}
+
+.nav-links a:focus-visible {
+    color: var(--text);
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    background-color: rgba(139, 189, 255, 0.07);
+}
 
 /* ---------- Hero and Headings ---------- */
 .hero {
@@ -863,4 +885,39 @@ input:focus, select:focus, textarea:focus {
 
 .equipment-notice-title svg {
     flex-shrink: 0;
+}
+.styled-form .helptext {
+    white-space: pre-line;
+}
+.object-card-content form {
+    margin-top: 12px;
+}
+
+.object-card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.object-card-actions form {
+    margin: 0;
+}
+.hero-actions {
+    display: inline-grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.hero-actions .button {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.page-heading-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }

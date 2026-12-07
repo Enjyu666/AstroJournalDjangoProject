@@ -39,16 +39,26 @@
                         {{ object.get_object_type_display }}
                     </span>
 
-                    <h2>{{ object.name|lower_cap_case }}</h2>
+                    <h2>{{ object.name }}</h2>
 
                     <p>
-                        {{ object.description|lower_cap_case|default:"No description available."|truncatechars:120 }}
+                        {{ object.description|default:"No description available."|truncatechars:120 }}
                     </p>
 
-                    <a href="{% url 'objects:details' object.pk %}"
-                       class="button button-primary">
-                        View details
-                    </a>
+                    <div class="object-card-actions">
+                        <a href="{% url 'objects:details' object.pk %}"
+                           class="button button-primary">
+                            View details
+                        </a>
+
+                        <form method="post" action="{% url 'objects:favourite' object.pk %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="return_to" value="favourites">
+                            <button type="submit" class="button button-secondary">
+                                ★ Remove from favourites
+                            </button>
+                        </form>
+                    </div>
                 </div>
 
             </article>

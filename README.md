@@ -248,7 +248,7 @@ The production setup uses:
 
 **Live application:** http://13.53.201.222
 
-The production database contains the populated catalogue. A fresh local database can be populated using the included `celestial_objects` fixture.
+The production database contains the populated catalogue. A fresh local database can be populated using the included `objects.json` fixture.
 
 Environment-specific settings and credentials are configured separately from the source code.
 

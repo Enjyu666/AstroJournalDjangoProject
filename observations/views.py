@@ -108,6 +108,12 @@ class ObservationEditView(LoginRequiredMixin, UpdateView):
         form.fields['equipment'].queryset = Equipment.objects.filter(user=self.request.user)
         return form
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['has_equipment'] = Equipment.objects.filter(user=self.request.user).exists()
+
+        return context
+
     def form_valid(self, form):
 
         images = self.request.FILES.getlist('images')

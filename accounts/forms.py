@@ -6,11 +6,39 @@ from accounts.models import CustomUser, UserProfile
 
 class CustomRegistrationForm(UserCreationForm):
 
-    email = forms.EmailField(required=True)
+    def __init__(self, *args, **kwargs):
+        super().__init__( *args, **kwargs)
+        self.fields['password1'].help_text = (
+            'Your launch codes are classified. '
+            'Make sure they meet the security requirements: \n '
+            '✦ Separation - away from personal details \n'
+            '✦ Length - 8+ characters \n'
+            '✦ Originality - uncommon password \n'
+            '✦ Complexity - numbers, letters and symbols'
+        )
+        self.fields['password2'].help_text = 'Re-enter your launch codes. Mission Control requires confirmation.'
+
+    email = forms.EmailField(
+        required=True,
+        widget=forms.EmailInput(attrs={
+            'placeholder': 'e.g. cosmic@mail.com'
+        })
+    )
 
     class Meta:
         model = CustomUser
         fields = ['username', 'email', 'first_name', 'last_name']
+        widgets = {
+            'username': forms.TextInput(attrs={
+                'placeholder': 'e.g. Astro-nut'
+            }),
+            'first_name': forms.TextInput(attrs={
+                'placeholder': 'e.g. Buzz (Optional)'
+            }),
+            'last_name': forms.TextInput(attrs={
+                'placeholder': 'e.g. Aldrin (Optional)'
+            }),
+        }
 
 
 class UserProfileForm(forms.ModelForm):
@@ -19,12 +47,12 @@ class UserProfileForm(forms.ModelForm):
     first_name = forms.CharField(
         max_length=50,
         required=False,
-        widget=forms.TextInput(attrs={'placeholder': 'Galileo (Optional)'})
+        widget=forms.TextInput(attrs={'placeholder': 'e.g. Galileo (Optional)'})
     )
     last_name = forms.CharField(
         max_length=50,
         required=False,
-        widget=forms.TextInput(attrs={'placeholder': 'Galilei (Optional)'})
+        widget=forms.TextInput(attrs={'placeholder': 'e.g. Galilei (Optional)'})
     )
 
     class Meta:

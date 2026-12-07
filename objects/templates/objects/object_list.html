@@ -13,12 +13,21 @@
         <p>Discover planets, stars, galaxies and other wonders of the night sky.</p>
     </div>
 
-    {% if perms.objects.add_celestialobject %}
-        <a class="button button-primary"
-           href="{% url 'objects:create' %}">
-            + Add object
-        </a>
-    {% endif %}
+    <div class="page-heading-actions">
+        {% if user.is_authenticated %}
+            <a class="button button-secondary"
+               href="{% url 'objects:favourites' %}">
+                ★ My favourites
+            </a>
+        {% endif %}
+
+        {% if perms.objects.add_celestialobject %}
+            <a class="button button-primary"
+               href="{% url 'objects:create' %}">
+                + Add object
+            </a>
+        {% endif %}
+    </div>
 </section>
 
 <form method="get" class="filter-bar" action="{% url 'objects:object_list' %}">

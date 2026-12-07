@@ -191,3 +191,5 @@ CELERY_BROKER_URL = (
     f"{os.getenv('REDIS_HOST')}:"
     f"{os.getenv('REDIS_PORT')}/0"
 )
+
+CELERY_TASK_DEFAULT_QUEUE = os.getenv('CELERY_TASK_DEFAULT_QUEUE', 'celery')
