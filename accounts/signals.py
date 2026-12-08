@@ -10,5 +10,5 @@ def create_user_profile(sender, instance, created, **kwargs):
     if created:
         UserProfile.objects.create(user=instance)
 
-        user_group = Group.objects.get(name='Catalogue Viewers')
+        user_group, created = Group.objects.get_or_create(name='Catalogue Viewers')
         instance.groups.add(user_group)
