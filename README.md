@@ -4,7 +4,7 @@ AstroJournal is a Django web application for astronomy enthusiasts who want to o
 
 Users can browse a catalogue of celestial objects, record and rate their observations, upload images, manage their astronomy equipment, and plan future observing sessions.
 
-**Live application:** http://13.53.201.222
+**Live application:** [http://13.53.201.222](http://13.53.201.222)
 
 ## ✨ Features
 
@@ -79,7 +79,7 @@ The production environment uses Python 3.12.3.
 
 To run the project locally, you will need:
 
-- Python 3.14.3 (or a compatible Python version)
+- Python 3.14.3 (development environment; Python 3.12.3 is used in production)
 - PostgreSQL
 - pip
 - A Cloudinary account for media storage
@@ -187,12 +187,13 @@ Follow the prompts to create an administrator account.
 
 ### 8. Configure user groups
 
-Before allowing users to register, create the following groups through the Django administration panel:
+Create the following group through the Django administration panel:
 
-- `Catalogue Viewers`
 - `Catalogue Editors`
 
-Configure the appropriate catalogue permissions for each group. New registered users are automatically assigned to the Catalogue Viewers group.
+Configure the appropriate catalogue permissions for this group.
+
+The `Catalogue Viewers` group is created automatically when a user is created. New registered users are automatically assigned to this group.
 
 ### 9. Start the development server
 
@@ -216,13 +217,17 @@ Create a Cloudinary account and configure the `CLOUDINARY_URL` environment varia
 
 Celery processes image metadata extraction asynchronously, while Redis acts as its message broker.
 
-Configure the Redis connection variables in `.env` using your Redis instance credentials.
+Configure the Redis connection variables in `.env` using credentials for a Redis instance you can access.
 
 For asynchronous image processing during development, start a Celery worker in a separate terminal:
 
 ```bash
-celery -A ExamProject worker --loglevel=info
+celery -A ExamProject worker --loglevel=info --pool=solo
 ```
+
+Keep the Celery worker running in that terminal while using the application.
+
+A running Celery worker and an available Redis connection are required for asynchronous image metadata extraction. Without them, images can still be uploaded and stored, but their metadata (dimensions, format and file size) will not be extracted.
 
 ### Testing
 
@@ -246,7 +251,7 @@ The production setup uses:
 - Celery and Redis for asynchronous tasks.
 - Cloudinary for uploaded media.
 
-**Live application:** http://13.53.201.222
+**Live application:** [http://13.53.201.222](http://13.53.201.222)
 
 The production database contains the populated catalogue. A fresh local database can be populated using the included `objects.json` fixture.
 
